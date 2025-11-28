@@ -1,0 +1,13 @@
+<div class="w-full">
+  <div class="w-full max-w-fit px-2 py-1 mb-3 rounded-lg" [class]="bubbleClass()">
+    @if (bubble()?.textResponse) {
+    <p class="text-sm">{{ bubble()?.textResponse }}</p>
+    } @if (bubble()?.todos) {
+    <ul class="text-sm">
+      @for (todo of bubble()?.todos; track todo.id) {
+      <li>{{ $index + 1 }} - {{ todo.title }}</li>
+      }
+    </ul>
+    }
+  </div>
+</div>

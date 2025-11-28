@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Resources/">
+    <Project Path="Todo.Libraries/Todo.Libraries.csproj" />
+  </Folder>
+  <Folder Name="/Todo/">
+    <Project Path="Todo.API/Todo.API.csproj" />
+    <Project Path="Todo.Application/Todo.Application.csproj" Id="614588d4-5503-417e-8043-7e9fa4736096" />
+    <Project Path="Todo.Domain/Todo.Domain.csproj" Id="84b8e728-0cdd-4061-9d60-3c72051af412" />
+    <Project Path="Todo.Infrastructure/Todo.Infrastructure.csproj" Id="c4f379b4-4356-4d1c-be32-36d73fff4600" />
+  </Folder>
+  <Folder Name="/WebApps/">
+    <Project Path="Todo.ClientApp/Todo.ClientApp.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Project Path="Todo.AppHost/Todo.AppHost.csproj" />
+  <Project Path="Todo.ServiceDefaults/Todo.ServiceDefaults.csproj" />
+</Solution>

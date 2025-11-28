@@ -1,0 +1,96 @@
+<div
+  class="w-full h-full grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 sm:px-28 sm:py-2 px-1 py-2 sm:gap-x-8 gap-x-0"
+>
+  <div class="h-full">
+    <h2 class="text-3xl font-bold mb-3">Todo App</h2>
+    <div class="flex items-center gap-x-2 w-full mb-3">
+      <p-button
+        label="Add new list"
+        icon="pi pi-plus"
+        severity="contrast"
+        size="small"
+        (click)="addDialogToggler.set(!addDialogToggler())"
+      />
+      @if (selectedTaskList().id) {
+      <p-button
+        size="small"
+        severity="danger"
+        label="Delete list"
+        icon="pi pi-trash"
+        (click)="deleteTodoList()"
+        [loading]="createLoder()"
+      />
+      }
+      <p-button
+        icon="pi pi-refresh"
+        text
+        size="small"
+        severity="warn"
+        (onClick)="todoList.reload()"
+      />
+    </div>
+    @if (todoList.value().length>0 && !todoList.isLoading()) {
+    <p-list-box
+      [options]="todoList.value()"
+      optionLabel="title"
+      class="w-full mb-3"
+      [filter]="true"
+      [(ngModel)]="selectedTaskList"
+      (onChange)="onChange($event)"
+      filterPlaceHolder="Search todo list"
+    />
+    }@else if(todoList.isLoading()){
+    <div class="flex justify-center items-center">
+      <p-progress-spinner strokeWidth="4" animationDuration="0.5s" fill="transparent" />
+    </div>
+    } @else {
+    <p class="text-sm text-slate-400">No todos list is created yet.</p>
+    }
+  </div>
+  <div class="md:col-start-2 md:col-end-3">
+    <router-outlet />
+  </div>
+</div>
+
+<p-dialog
+  #addTodoListDialog
+  maskStyleClass="backdrop-blur-xs"
+  [(visible)]="addDialogToggler"
+  [style]="{ width: '25rem' }"
+  [closable]="false"
+  [modal]="true"
+>
+  <ng-template #header class="p-1!">
+    <h2 class="text-lg font-semibold">Create new todo list</h2>
+  </ng-template>
+  <div class="mt-3">
+    <p-float-label variant="on" class="mb-3">
+      <input
+        type="text"
+        name="title"
+        id="title"
+        pInputText
+        pSize="small"
+        fluid
+        [formControl]="todoTitle"
+      />
+      <label for="title">Todo list title</label>
+    </p-float-label>
+
+    <div class="flex items-center gap-x-2">
+      <p-button
+        label="Create"
+        severity="contrast"
+        size="small"
+        (click)="createTodoList()"
+        [loading]="createLoder()"
+      />
+      <p-button
+        label="Cancel"
+        severity="danger"
+        size="small"
+        (click)="addTodoListDialog.close($event)"
+      />
+    </div>
+  </div>
+</p-dialog>
