@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel;
-using Todo.Libraries.Enums;
 
 namespace Todo.Libraries.Models
 {

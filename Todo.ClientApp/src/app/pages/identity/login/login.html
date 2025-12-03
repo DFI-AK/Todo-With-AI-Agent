@@ -1,0 +1,33 @@
+<div class="w-full h-full flex items-center justify-center">
+  <form [formGroup]="loginForm" (ngSubmit)="login()" class="w-full max-w-2xs">
+    <h4 class="text-3xl font-semibold mb-3">Login</h4>
+    <p class="text-sm text-slate-400 mb-3">Login to Todo App</p>
+    <p-float-label variant="on" class="mb-3">
+      <input
+        type="email"
+        name="email"
+        id="email"
+        pInputText
+        pSize="small"
+        formControlName="email"
+        fluid
+      />
+      <label for="email">Email address</label>
+    </p-float-label>
+
+    <p-float-label variant="on" class="mb-3">
+      <input
+        type="password"
+        name="password"
+        id="password"
+        pInputText
+        pSize="small"
+        formControlName="password"
+        fluid
+      />
+      <label for="password">Password</label>
+    </p-float-label>
+
+    <button type="submit" pButton size="small" class="w-full" [loading]="loader()">Login</button>
+  </form>
+</div>

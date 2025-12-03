@@ -32,6 +32,7 @@ namespace Todo.Infrastructure.Services
             KernelBuilder = kernel.Build();
 
             KernelBuilder.Plugins.AddFromType<TodoListPlugin>(serviceProvider: serviceProvider);
+            KernelBuilder.Plugins.AddFromType<TodoItemPlugin>(serviceProvider: serviceProvider);
 
             ChatResponseFormat format = ChatResponseFormat.ForJsonSchema(AIJsonUtilities.CreateJsonSchema(typeof(AiResponse)));
 

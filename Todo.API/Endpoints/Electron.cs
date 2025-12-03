@@ -7,15 +7,14 @@ using Todo.Libraries.Models;
 
 namespace Todo.API.Endpoints
 {
-    public static class Electron
+    public class Electron : EndpointGroupBase
     {
-        public static WebApplication MapElectronEndpoints(this WebApplication app)
+        public override void Map(RouteGroupBuilder app)
         {
             app.MapGet(nameof(Ask).ToLower(), Ask)
-                .WithSummary("Ask Electron")
-                .WithDescription("Perform CRUD operation with this AI Agent to create the Todo list only.");
-
-            return app;
+                .RequireAuthorization()
+               .WithSummary("Ask Electron")
+               .WithDescription("Perform CRUD operation with this AI Agent to create the Todo list only.");
         }
 
         static async ValueTask<Results<Ok<AiResponse>, BadRequest>> Ask(IKernelAgentProvider provider, string userPrompt)

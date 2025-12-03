@@ -10,7 +10,7 @@ namespace Todo.Application.Todos.Queries.GetTodoList
     {
         public async Task<List<TodoListDto>> Handle(GetTodoListQuery request, CancellationToken cancellationToken)
         {
-            var entities = await repository.ReadAllAsync(cancellationToken);
+            var entities = await repository.ReadAllAsync(cancellation: cancellationToken);
             return mapper.Map<List<TodoListDto>>(entities);
         }
     }

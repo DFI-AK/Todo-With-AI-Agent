@@ -9,6 +9,8 @@ import { ListboxChangeEvent, ListboxModule } from 'primeng/listbox';
 import { ProgressSpinner } from 'primeng/progressspinner';
 import { Router, RouterOutlet } from '@angular/router';
 import { Electron } from '../../core/services/electron';
+import { Chatbot } from '../../core/ui/chatbot/chatbot';
+import { UserStore } from '../../core/services/user-store';
 
 @Component({
   selector: 'app-home',
@@ -22,12 +24,14 @@ import { Electron } from '../../core/services/electron';
     ListboxModule,
     ProgressSpinner,
     RouterOutlet,
+    Chatbot,
   ],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
   private _todoStore = inject(TodoStore);
+  private _userStore = inject(UserStore);
   private _router = inject(Router);
   private _electron = inject(Electron);
 
@@ -81,5 +85,9 @@ export class Home {
     const { value } = event;
     const list: TodoListDto = value;
     this._router.navigateByUrl('/' + list.id);
+  }
+
+  logout() {
+    this._userStore.logout();
   }
 }

@@ -17,7 +17,7 @@ export class Electron {
   public userPrompt = signal<string>('');
 
   public chat = httpResource<AIResponse | null>(
-    () => (this.userPrompt() ? `api/ask?userPrompt=${this.userPrompt()}` : undefined),
+    () => (this.userPrompt() ? `/todo/Electron/ask?userPrompt=${this.userPrompt()}` : undefined),
     { defaultValue: null }
   );
 }

@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/Authentication/">
+    <Project Path="Auth.API/Auth.API.csproj" />
+    <Project Path="Auth.Application/Auth.Application.csproj" Id="60581302-2d18-411f-8b0f-78941eb4d195" />
+    <Project Path="Auth.Domain/Auth.Domain.csproj" Id="ce5218d8-a6d1-4ff4-b6c8-a3c71fb69811" />
+    <Project Path="Auth.Infrastructure/Auth.Infrastructure.csproj" Id="9a10adf5-491e-4740-8390-fd0c0e65c43f" />
+  </Folder>
   <Folder Name="/Resources/">
     <Project Path="Todo.Libraries/Todo.Libraries.csproj" />
   </Folder>

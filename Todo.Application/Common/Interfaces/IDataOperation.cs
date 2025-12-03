@@ -6,7 +6,7 @@
 
         ValueTask<TEntity?> ReadAsync(Guid id, CancellationToken cancellationToken = default);
 
-        ValueTask<IEnumerable<TEntity>> ReadAllAsync(CancellationToken cancellation = default);
+        ValueTask<IEnumerable<TEntity>> ReadAllAsync(Guid? id = default, CancellationToken cancellation = default);
 
         ValueTask<bool> UpdateAsync(TEntity entity, CancellationToken cancellationToken = default);
 

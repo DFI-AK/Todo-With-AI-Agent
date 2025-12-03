@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Auth.API\Auth.API.csproj" />
     <ProjectReference Include="..\Todo.API\Todo.API.csproj" />
   </ItemGroup>
 

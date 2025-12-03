@@ -1,7 +1,3 @@
-using Scalar.AspNetCore;
-using Todo.API.Endpoints;
-using Todo.API.Infrastructure;
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
@@ -36,10 +32,6 @@ app.UseAuthorization();
 
 app.UseExceptionHandler(_ => { });
 
-app.MapTodoEndpoints();
-
-app.MapTodoItemEndpoints();
-
-app.MapElectronEndpoints();
+app.MapEndpoints();
 
 app.Run();

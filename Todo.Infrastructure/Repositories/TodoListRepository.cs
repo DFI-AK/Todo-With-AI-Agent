@@ -39,14 +39,27 @@ namespace Todo.Infrastructure.Repositories
             return true;
         }
 
-        public async ValueTask<IEnumerable<TodoList>> ReadAllAsync(CancellationToken cancellation = default)
-            => await _context.TodoList
-            .OrderByDescending(x => x.Created)
-            .AsNoTracking()
-            .ToListAsync(cancellation);
+        public async ValueTask<IEnumerable<TodoList>> ReadAllAsync(Guid? id = default, CancellationToken cancellation = default)
+        {
+            if (!id.HasValue)
+            {
+                return await _context.TodoList
+                    .Include(x => x.TodoItems)
+                    .OrderByDescending(x => x.Created)
+                    .AsNoTracking()
+                    .ToListAsync(cancellation);
+            }
+
+            return await _context.TodoList
+                .Where(x => x.Id.Equals(id.Value))
+                .Include(x => x.TodoItems)
+                .OrderByDescending(x => x.Created)
+                .AsNoTracking()
+                .ToListAsync(cancellation);
+        }
 
         public async ValueTask<TodoList?> ReadAsync(Guid id, CancellationToken cancellationToken = default)
-            => await _context.TodoList.FindAsync([id], cancellationToken);
+            => await _context.TodoList.Include(x => x.TodoItems).FirstOrDefaultAsync(x => x.Id.Equals(id), cancellationToken);
 
         public async ValueTask<bool> UpdateAsync(TodoList entity, CancellationToken cancellationToken = default)
         {
