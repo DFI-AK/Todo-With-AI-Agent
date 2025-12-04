@@ -30,6 +30,12 @@ namespace Todo.API.Endpoints
             {
                 response += aiResponse.Content;
             }
+
+            if (string.IsNullOrEmpty(response))
+            {
+                throw new ApplicationException("No response from AI");
+            }
+
             var stringContent = JsonConvert.DeserializeObject<AiResponse>(response);
             messages.Add(new(AuthorRole.Assistant, response));
 

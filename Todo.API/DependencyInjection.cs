@@ -1,4 +1,4 @@
-﻿using Todo.API.Infrastructure;
+﻿using Todo.Libraries.Common;
 
 namespace Todo.API
 {
@@ -15,6 +15,8 @@ namespace Todo.API
             builder.Services.AddProblemDetails();
 
             builder.Services.AddExceptionHandler<CustomExceptionHandler>();
+
+            builder.Services.AddScoped<IUser, CurrentUser>();
         }
     }
 }

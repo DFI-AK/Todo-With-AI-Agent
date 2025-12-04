@@ -14,11 +14,35 @@ namespace Todo.API.Endpoints
     {
         public override void Map(RouteGroupBuilder app)
         {
-            app.MapPost("CreateTodoItem", CreateTodoItem).RequireAuthorization();
-            app.MapGet("GetTodoItems", GetTodoItems).RequireAuthorization();
-            app.MapGet("GetTodoItemsById/{itemId}", GetTodoItemsById).RequireAuthorization();
-            app.MapPut("UpdateTodoItem", UpdateTodoItem).RequireAuthorization();
-            app.MapDelete("DeleteItem/{id}", DeleteItem).RequireAuthorization();
+            app.MapPost("CreateTodoItem", CreateTodoItem)
+                .RequireAuthorization()
+                .WithSummary("Create Todo Item")
+                .WithDescription("User can create todo items for the list.")
+                .Produces(StatusCodes.Status201Created);
+
+            app.MapGet("GetTodoItems", GetTodoItems)
+                .RequireAuthorization()
+                .WithSummary("Get todo item")
+                .WithDescription("Get the list of todo items from the todo list.")
+                .Produces<List<TodoItemDto>>()
+                .Produces(StatusCodes.Status404NotFound);
+
+            app.MapGet("GetTodoItemsById/{itemId}", GetTodoItemsById)
+                .RequireAuthorization()
+                .WithSummary("Todo item by id")
+                .WithDescription("Get the specific todo items by id.")
+                .Produces<TodoItemDto>()
+                .Produces(StatusCodes.Status404NotFound);
+
+            app.MapPut("UpdateTodoItem", UpdateTodoItem)
+                .RequireAuthorization()
+                .WithSummary("Update todo item")
+                .WithDescription("Update the specific todo item.");
+
+            app.MapDelete("DeleteItem/{id}", DeleteItem)
+                .RequireAuthorization()
+                .WithSummary("Delete todo item")
+                .WithDescription("Delete the specific todo item");
         }
 
         [ProducesResponseType<TodoItemDto>(200, Description = "Get the todo item by id", Type = typeof(TodoItemDto))]
@@ -39,10 +63,10 @@ namespace Todo.API.Endpoints
 
         [ProducesResponseType(201, Description = "Creates new todo item in the todo list.")]
         [ProducesResponseType<ProblemDetails>(400, Description = "When it failed to create new item in the todo list.")]
-        async Task<Results<Ok, BadRequest>> CreateTodoItem(ISender sender, CreateTodoItemCommand command)
+        async Task<Results<Created, BadRequest>> CreateTodoItem(ISender sender, CreateTodoItemCommand command)
         {
             var response = await sender.Send(command);
-            return response is not null ? TypedResults.Ok() : TypedResults.BadRequest();
+            return response is not null ? TypedResults.Created() : TypedResults.BadRequest();
         }
 
         [ProducesResponseType(200, Description = "When it successfully delete the todo item from todo list.")]

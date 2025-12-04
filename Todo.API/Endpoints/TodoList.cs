@@ -13,10 +13,29 @@ namespace Todo.API.Endpoints
     {
         public override void Map(RouteGroupBuilder app)
         {
-            app.MapPost(nameof(CreateTodoList), CreateTodoList).RequireAuthorization();
-            app.MapGet(nameof(GetTodos), GetTodos).RequireAuthorization();
-            app.MapPut(nameof(UpdateTodoList), UpdateTodoList).RequireAuthorization();
-            app.MapDelete("DeleteTodoList/{listId}", DeleteTodoList).RequireAuthorization();
+            app.MapPost(nameof(CreateTodoList), CreateTodoList)
+                .RequireAuthorization()
+                .WithSummary("Create todo list")
+                .WithDescription("Create new todo list.")
+                .Produces<TodoListDto>(StatusCodes.Status201Created)
+                .Produces<ProblemDetails>(StatusCodes.Status400BadRequest);
+
+            app.MapGet(nameof(GetTodos), GetTodos)
+                .RequireAuthorization()
+                .WithSummary("Todo list")
+                .WithDescription("Get list of all todo list")
+                .Produces<List<TodoListDto>>()
+                .Produces<ProblemDetails>(StatusCodes.Status404NotFound);
+
+            app.MapPut(nameof(UpdateTodoList), UpdateTodoList)
+                .RequireAuthorization()
+                .WithSummary("Update todo list")
+                .WithDescription("Update the specific todo list");
+
+            app.MapDelete("DeleteTodoList/{listId}", DeleteTodoList)
+                .RequireAuthorization()
+                .WithSummary("Delete todo list")
+                .WithDescription("Delete the specific todo list");
         }
 
         [ProducesResponseType<TodoListDto>(201, Description = "When todo list is created successfully.")]
