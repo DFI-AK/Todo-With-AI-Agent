@@ -32,7 +32,11 @@ namespace Auth.Infrastructure
                 o.ConfigureWarnings(warning => warning.Ignore(RelationalEventId.PendingModelChangesWarning));
             });
 
-            builder.Services.AddIdentityCore<ApplicationUser>()
+            builder.Services.AddIdentityCore<ApplicationUser>(o =>
+            {
+                o.SignIn.RequireConfirmedEmail = true;
+                o.Password.RequiredLength = 8;
+            })
                 .AddRoles<ApplicationRole>()
                 .AddEntityFrameworkStores<AuthDbContext>()
                 .AddApiEndpoints();

@@ -10,6 +10,7 @@ namespace Auth.Domain.Entities
 
         public string? ProfilePhoto { get; set; }
 
+        public ICollection<ApplicationUserRole> UserRoles { get; set; } = [];
 
         private readonly List<BaseEvent> _domainEvents = [];
 
